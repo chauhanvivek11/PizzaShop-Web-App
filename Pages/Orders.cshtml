@@ -1,0 +1,77 @@
+﻿@page
+@model MyFirstApp.Pages.OrdersModel
+@{
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">📜 Order History</h2>
+        <a asp-page="/Index" class="btn btn-warning fw-bold text-white shadow">
+            + Order New Pizza
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-striped mb-0">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th class="py-3 ps-4">Order ID</th>
+                        <th class="py-3">Pizza Name</th>
+                        <th class="py-3">Price</th>
+                        <th class="py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.PizzaList)
+                    {
+                    <tr class="align-middle">
+                        <td class="ps-4 fw-bold">#@item.Id</td>
+
+                        <td class="text-capitalize">
+                            🍕 @item.Name
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success rounded-pill px-3 py-2">
+                                ₹ @item.Price
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+                            <a asp-page="/Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm me-2">
+                                Edit ✏️
+                            </a>
+
+                            <form method="post" style="display:inline;">
+                                <button type="submit" asp-page-handler="Delete" asp-route-id="@item.Id"
+                                        class="btn btn-outline-danger btn-sm"
+                                        onclick="return confirm('Are you sure you want to delete this order?');">
+                                    Delete 🗑️
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if(Model.PizzaList.Count == 0)
+            {
+            <div class="text-center p-5">
+                <p class="text-muted">No orders found! ☹️</p>
+            </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<br/> <br />
+<a asp-page="/Index" class="btn btn-primary">Order New Pizza</a>
+
+<!-- asp-page-handler="Delete": Button dabate hi Razor Pages samajh jayega ki mujhe OnPostDelete method ko call karna hai. -->
+<!-- asp-route-id=" item.Id": Button dabate waqt ye us specific pizza ki ID (jaise 1, 2, 5) saath lekar jayega, taaki backend ko pata chale kisko delete karna hai. -->

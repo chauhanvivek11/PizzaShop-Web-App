@@ -1,0 +1,12 @@
+﻿@page
+@model MyFirstApp.Pages.CheckOutModel
+@{
+
+}
+<div class="text-center">
+    <h1 style="color :green">Order Confirmed ! ✅ </h1>
+    <h2>Thank You , @Model.PizzaName!</h2>
+    <p>Your delicious <strong>@Model.PizzaType</strong> pizza is being prepared.</p>
+    <hr/>
+<a asp-page="/Index" class="btn btn-primary">Order Another Pizza </a>
+</div>
